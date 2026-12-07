@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winnercentric | Who gets the leftover version of you?</title>
+<meta name="description" content="The Leftover Test: twelve honest questions, about four minutes. See where your best hours go, and who gets what's left.">
+<meta property="og:title" content="The Leftover Test | Winnercentric">
+<meta property="og:description" content="Twelve honest questions. About four minutes. See who gets the best of you, and who gets what's left.">
+<meta property="og:url" content="https://winnercentric.com/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://winnercentric.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0a0a0a;
+    --black-2:#111111;
+    --line:rgba(236,233,226,.13);
+    --bone:#ece9e2;
+    --dim:rgba(236,233,226,.6);
+    --faint:rgba(236,233,226,.38);
+    --brass:#b89b6a;
+    --serif:'Playfair Display', Georgia, serif;
+    --sans:'Space Grotesk', system-ui, sans-serif;
+    --pad:clamp(1.25rem, 6vw, 7rem);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--bone);background:var(--black);-webkit-font-smoothing:antialiased;line-height:1.6}
+  a{color:inherit}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  .eyebrow{font-weight:600;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+  .brass{color:var(--brass)}
+  section{padding:7rem var(--pad);border-top:1px solid var(--line);scroll-margin-top:5rem}
+  #card{scroll-margin-top:7rem}
+
+  /* header */
+  header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;
+    padding:1.3rem var(--pad);background:rgba(10,10,10,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .wordmark{font-family:var(--serif);font-weight:600;letter-spacing:.22em;font-size:clamp(1.1rem,2.6vw,2rem);line-height:1;text-decoration:none}
+  nav{display:flex;gap:clamp(1rem,3vw,2.75rem)}
+  nav a{font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);text-decoration:none;transition:color .2s}
+  nav a:hover{color:var(--bone)}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;gap:.7rem;padding:1rem 1.6rem;border:1px solid var(--bone);font-weight:600;letter-spacing:.06em;text-decoration:none;transition:background .2s,color .2s}
+  .btn:hover{background:var(--bone);color:var(--black)}
+  .btn.solid{background:var(--bone);color:var(--black)}
+  .btn.solid:hover{background:transparent;color:var(--bone)}
+  .link{font-weight:600;letter-spacing:.06em;text-decoration:none;border-bottom:1px solid var(--faint);padding-bottom:.15rem}
+  .link:hover{border-color:var(--bone)}
+
+  /* hero */
+  .hero{border-top:0;min-height:90vh;display:flex;flex-direction:column;justify-content:center;padding-top:6rem;padding-bottom:6rem;
+    background:radial-gradient(90% 70% at 80% 30%, rgba(184,155,106,.07) 0%, rgba(10,10,10,0) 60%)}
+  .hero h1{font-family:var(--serif);font-weight:800;font-size:clamp(3rem,9vw,8.2rem);line-height:.98;letter-spacing:-.02em;max-width:12ch;margin:1.6rem 0 2.2rem}
+  .hero h1 em{font-style:italic;font-weight:500}
+  .hero p.lede{font-size:clamp(1.05rem,1.6vw,1.3rem);color:var(--dim);max-width:36rem}
+  .hero-actions{display:flex;align-items:center;gap:2rem;flex-wrap:wrap;margin-top:3rem}
+  .meta{font-size:.8rem;color:var(--faint);letter-spacing:.04em}
+
+  /* test */
+  .test-wrap{max-width:52rem}
+  .test-head h2{font-family:var(--serif);font-weight:700;font-size:clamp(2rem,4.5vw,3.4rem);line-height:1.1;margin:1rem 0 1rem}
+  .test-head p{color:var(--dim);max-width:36rem}
+  .card{margin-top:3rem;border:1px solid var(--line);background:var(--black-2);padding:clamp(1.5rem,4vw,3rem)}
+  .progress{height:2px;background:var(--line);margin-bottom:2rem}
+  .progress i{display:block;height:100%;width:0;background:var(--brass);transition:width .35s ease}
+  .q-meta{display:flex;justify-content:space-between;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+  .q-text{font-family:var(--serif);font-weight:600;font-size:clamp(1.4rem,3vw,2.1rem);line-height:1.25;margin:1.2rem 0 2rem;min-height:3.2em}
+  .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem}
+  .opt{border:1px solid var(--line);padding:1rem .5rem;text-align:center;font-weight:500;transition:border-color .15s,background .15s}
+  .opt:hover{border-color:var(--bone)}
+  .opt[aria-pressed="true"]{background:var(--bone);color:var(--black);border-color:var(--bone)}
+  .q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:1.8rem;font-size:.85rem;color:var(--dim)}
+  .q-nav button{color:var(--dim)}
+  .q-nav button:hover{color:var(--bone)}
+  .q-nav button:disabled{opacity:.3;cursor:default}
+  .start{display:flex;flex-direction:column;gap:1.6rem;align-items:flex-start}
+  .start ul{list-style:none;color:var(--dim);display:grid;gap:.4rem}
+  .start li::before{content:"";display:inline-block;width:.9rem;height:1px;background:var(--brass);vertical-align:middle;margin-right:.8rem}
+
+  /* result */
+  .result h3{font-family:var(--serif);font-weight:800;font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.05;margin:1rem 0 1.2rem}
+  .result p{color:var(--dim);margin-bottom:1rem;max-width:40rem}
+  .bars{display:grid;gap:1rem;margin:2.2rem 0}
+  .bar-row{display:grid;grid-template-columns:9rem 1fr 3rem;align-items:center;gap:1rem;font-size:.9rem}
+  .bar{height:6px;background:var(--line)}
+  .bar i{display:block;height:100%;background:var(--bone);width:0;transition:width .8s ease}
+  .bar-row.top .bar i{background:var(--brass)}
+  .bar-row span:last-child{text-align:right;color:var(--faint)}
+  .note{font-size:.8rem;color:var(--faint);border-top:1px solid var(--line);padding-top:1.2rem;margin-top:2rem}
+
+  /* signup */
+  .signup{display:grid;grid-template-columns:1.1fr 1fr;gap:4rem;align-items:end}
+  .signup h2{font-family:var(--serif);font-weight:800;font-size:clamp(2.8rem,7vw,6rem);line-height:.98;letter-spacing:-.02em}
+  .signup .copy p{color:var(--dim);margin-top:1.4rem;max-width:30rem}
+  form.sub{display:flex;border:1px solid var(--bone)}
+  form.sub input{flex:1;min-width:0;background:transparent;border:0;color:var(--bone);font:inherit;padding:1.05rem 1.2rem;outline:none}
+  form.sub input::placeholder{color:var(--faint)}
+  form.sub button{background:var(--bone);color:var(--black);font-weight:600;letter-spacing:.06em;padding:0 1.5rem;white-space:nowrap}
+  form.sub button:hover{background:var(--brass)}
+  .fine{font-size:.8rem;color:var(--faint);margin-top:.9rem}
+  .result .sub-inline{margin-top:2rem;max-width:34rem}
+
+  /* letter */
+  .letter{display:grid;grid-template-columns:1fr 1.4fr;gap:4rem}
+  .letter h2{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.2}
+  .letter p{color:var(--dim);margin-bottom:1.1rem;max-width:38rem}
+  .letter ul{list-style:none;border-top:1px solid var(--line);margin-top:1.8rem}
+  .letter li{display:flex;justify-content:space-between;gap:1.5rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
+  .letter li span:first-child{font-weight:500}
+  .letter li span:last-child{color:var(--faint);text-align:right}
+
+  /* projects */
+  .proj{display:flex;justify-content:space-between;align-items:center;gap:2rem;padding:2.6rem 0;border-bottom:1px solid var(--line);text-decoration:none}
+  .proj:first-of-type{border-top:1px solid var(--line);margin-top:2.5rem}
+  .proj h3{font-family:var(--serif);font-weight:700;font-size:clamp(1.7rem,3.6vw,2.8rem);line-height:1.1}
+  .proj p{color:var(--dim);max-width:24rem;text-align:right}
+  .proj .tag{display:block;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);margin-bottom:.4rem}
+  a.proj:hover h3{text-decoration:underline;text-underline-offset:.3rem;text-decoration-thickness:1px}
+
+  footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem;padding:3rem var(--pad);border-top:1px solid var(--line)}
+  footer .wordmark{font-size:clamp(1rem,2vw,1.4rem)}
+  footer small{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+
+  [hidden]{display:none!important}
+  .fade{animation:fade .45s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.fade{animation:none}html{scroll-behavior:auto}}
+
+  @media (max-width:800px){
+    header{flex-direction:column;align-items:flex-start;gap:.8rem;padding-top:1rem;padding-bottom:1rem}
+    section{padding-top:5rem;padding-bottom:5rem}
+    .hero{min-height:82vh;padding-top:3rem}
+    .opts{grid-template-columns:1fr 1fr}
+    .bar-row{grid-template-columns:6.5rem 1fr 2.4rem}
+    .signup,.letter{grid-template-columns:1fr;gap:2rem}
+    .proj{flex-direction:column;align-items:flex-start;gap:.8rem}
+    .proj p{text-align:left}
+    .letter li{flex-direction:column;gap:.2rem}
+    .letter li span:last-child{text-align:left}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#top" class="wordmark" aria-label="Winnercentric home">WINNERCENTRIC</a>
+  <nav aria-label="Primary">
+    <a href="#test">The Test</a>
+    <a href="#letter">The Letter</a>
+    <a href="#work">Work</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="eyebrow">For the man around fifty who carries too much</p>
+    <h1>Who gets the <em>leftover</em> version of you?</h1>
+    <p class="lede">You're not lazy, and you're not lost. You're carrying a business, a family, and a dozen promises. The people you carry it for usually get whatever is left at the end of the day.</p>
+    <div class="hero-actions">
+      <a class="btn solid" href="#test">Take the Leftover Test <span aria-hidden="true">&rarr;</span></a>
+      <span class="meta">12 questions &middot; about 4 minutes &middot; no email needed</span>
+    </div>
+  </section>
+
+  <!-- TEST -->
+  <section id="test" aria-labelledby="test-h">
+    <div class="test-wrap">
+      <div class="test-head">
+        <p class="eyebrow brass">The Leftover Test</p>
+        <h2 id="test-h">Twelve honest questions. One honest picture.</h2>
+        <p>Answer for the last month, not your best week. Nobody sees this but you, and nothing is saved.</p>
+      </div>
+
+      <div class="card" id="card">
+        <!-- start -->
+        <div class="start" id="stStart">
+          <ul>
+            <li>Your time: who decides your week</li>
+            <li>Your energy: where the best hours go</li>
+            <li>Your home: what the people you love actually get</li>
+            <li>Yourself: the one who usually gets left out</li>
+          </ul>
+          <button class="btn" id="begin">Begin <span aria-hidden="true">&rarr;</span></button>
+        </div>
+
+        <!-- question -->
+        <div id="stQ" hidden>
+          <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+          <div class="q-meta"><span id="qArea"></span><span id="qNum"></span></div>
+          <p class="q-text" id="qText" aria-live="polite"></p>
+          <div class="opts" id="opts" role="group" aria-label="How often is this true?"></div>
+          <div class="q-nav">
+            <button id="back">&larr; Back</button>
+            <span>How often is this true?</span>
+          </div>
+        </div>
+
+        <!-- result -->
+        <div class="result" id="stResult" hidden>
+          <p class="eyebrow brass">Your result</p>
+          <h3 id="rTitle"></h3>
+          <div id="rBody"></div>
+          <div class="bars" id="bars"></div>
+          <p id="rLeak"></p>
+          <div class="sub-inline">
+            <p style="color:var(--bone);margin-bottom:1rem">If this landed, the letter is where I keep working on it. Most Tuesdays, plain and short.</p>
+            <form class="sub" action="https://winnercentric.substack.com/api/v1/free?nojs=true" method="post" target="_blank">
+              <label for="email2" class="sr" hidden>Email</label>
+              <input id="email2" type="email" name="email" placeholder="Your email" required autocomplete="email">
+              <button type="submit">Send me the letter</button>
+            </form>
+            <p class="fine">Free. Unsubscribe anytime. Delivered by Substack.</p>
+          </div>
+          <p class="note">This is a mirror, not a diagnosis. It measures how your load is distributed, not your health or your worth. If you feel worse than tired, talk to a doctor or someone you trust.</p>
+          <div class="q-nav" style="margin-top:1rem"><button id="retake">Take it again</button><span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LETTER -->
+  <section id="letter" aria-labelledby="letter-h">
+    <div class="letter">
+      <div>
+        <p class="eyebrow">The Letter</p>
+      </div>
+      <div>
+        <h2 id="letter-h">Written from inside a full life, not above it.</h2>
+        <p style="margin-top:1.4rem">Most advice tells you what to do. This letter is about what happens when a man with a business, a marriage, teenagers and a mortgage actually tries to do it.</p>
+        <p>You can't see every shot from one side of a pool table. You have to walk around it. Same with your own life. That is the whole method.</p>
+        <ul>
+          <li><span>What it covers</span><span>Work, money, family, energy, the second half</span></li>
+          <li><span>How often</span><span>Most Tuesdays</span></li>
+          <li><span>What it isn't</span><span>Hype, countdown timers, or a course in disguise</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work" aria-labelledby="work-h">
+    <p class="eyebrow" id="work-h">Work from Winnercentric</p>
+    <a class="proj" href="https://secondbrainarchitect.com" rel="noopener">
+      <h3>Second Brain Architect</h3>
+      <p><span class="tag">Free guide</span>Clear the clutter so you can hear yourself think. Three folders and a few minutes a day.</p>
+    </a>
+    <div class="proj">
+      <h3>The Game of IF</h3>
+      <p><span class="tag">In progress</span>A thirty-day game about your Tuesday: your calendar, your obligations, your choices.</p>
+    </div>
+  </section>
+
+  <!-- CLOSING SIGNUP -->
+  <section aria-labelledby="close-h">
+    <div class="signup">
+      <div class="copy">
+        <h2 id="close-h">The work isn't done.</h2>
+        <p>Strategy for men who still have something to prove, mostly to themselves.</p>
+      </div>
+      <div>
+        <form class="sub" action="https://winnercentric.substack.com/api/v1/free?nojs=true" method="post" target="_blank">
+          <label for="email1" hidden>Email</label>
+          <input id="email1" type="email" name="email" placeholder="Your email" required autocomplete="email">
+          <button type="submit">Subscribe</button>
+        </form>
+        <p class="fine">Free. Unsubscribe anytime. Or <a class="link" href="https://winnercentric.substack.com/" target="_blank" rel="noopener">read it on Substack</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span class="wordmark">WINNERCENTRIC</span>
+  <nav aria-label="Footer">
+    <a href="#test">The Test</a>
+    <a href="#letter">The Letter</a>
+    <a href="https://winnercentric.substack.com/" target="_blank" rel="noopener">Substack</a>
+  </nav>
+  <small>&copy; <span id="yr">2026</span> Winnercentric</small>
+</footer>
+
+<script>
+(function(){
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  var AREAS = ['Time','Energy','Home','Yourself'];
+  var Q = [
+    [0,"Most of my week is decided by other people before I see it."],
+    [0,"When something has to give, it's my own plans that give."],
+    [0,"I can't remember the last unplanned hour that was truly mine."],
+    [1,"My sharpest hours go to work, and nothing else ever gets them."],
+    [1,"By evening I'm too tired for the thing I said I'd do \"tonight.\""],
+    [1,"I reach for my phone to switch off, and it doesn't switch me off."],
+    [2,"The people at home get the tired, short-fused version of me."],
+    [2,"I'm in the room with my family, but my head is somewhere else."],
+    [2,"Most conversations at home have turned into logistics."],
+    [3,"The things I used to do just for me have quietly stopped."],
+    [3,"In the last year I started something for myself and dropped it."],
+    [3,"If someone asked what I want from the next ten years, I'd stall."]
+  ];
+  var OPTS = ['Rarely','Sometimes','Often','Almost always'];
+  var ans = new Array(Q.length).fill(null), i = 0;
+
+  var $ = function(id){return document.getElementById(id)};
+  var stStart=$('stStart'), stQ=$('stQ'), stR=$('stResult');
+
+  function show(el){[stStart,stQ,stR].forEach(function(s){s.hidden = s!==el}); el.classList.remove('fade'); void el.offsetWidth; el.classList.add('fade');}
+
+  function render(){
+    $('qArea').textContent = AREAS[Q[i][0]];
+    $('qNum').textContent = (i+1) + ' / ' + Q.length;
+    $('qText').textContent = Q[i][1];
+    $('prog').style.width = (i/Q.length*100) + '%';
+    $('back').disabled = i===0;
+    var o = $('opts'); o.innerHTML='';
+    OPTS.forEach(function(label,v){
+      var b=document.createElement('button');
+      b.className='opt'; b.textContent=label; b.setAttribute('aria-pressed', ans[i]===v);
+      b.onclick=function(){ ans[i]=v; render(); setTimeout(next, 220); };
+      o.appendChild(b);
+    });
+  }
+  function next(){ if(i<Q.length-1){ i++; render(); } else { result(); } }
+
+  function result(){
+    var area=[0,0,0,0], total=0;
+    Q.forEach(function(q,k){ area[q[0]]+=ans[k]; total+=ans[k]; });
+    var title, body;
+    if(total<=12){
+      title="Most of you is still yours.";
+      body="<p>Your load is real, but it hasn't taken over. You still have hours, energy and attention that belong to you and the people you love.</p><p>The risk at this stage isn't collapse. It's drift. Load tends to creep up a little each year, quietly, until one day the leftovers are all anyone gets. Worth protecting what you have.</p>";
+    } else if(total<=22){
+      title="You're running hot.";
+      body="<p>A good part of you is going to things other than the life you're building it for. You're still showing up, but you're spending the best hours somewhere else and bringing home the rest.</p><p>This is the most common place to be, and the most fixable. Usually it isn't about trying harder. It's about seeing where the load sits, then moving one thing.</p>";
+    } else {
+      title="You're running on leftovers.";
+      body="<p>Most of what you have goes out before you get home, and the people you do it all for get what remains. That's not a character flaw. It's what happens when one person carries too much for too long.</p><p>More discipline won't fix it. You can't out-effort a load problem. The first move is smaller than you think: look at the whole table before you take the next shot.</p>";
+    }
+    $('rTitle').textContent = title;
+    $('rBody').innerHTML = body;
+    var max = Math.max.apply(null, area), b=$('bars'); b.innerHTML='';
+    area.forEach(function(s,k){
+      var row=document.createElement('div');
+      row.className='bar-row'+(s===max && max>0 ? ' top':'');
+      row.innerHTML='<span>'+AREAS[k]+'</span><div class="bar"><i></i></div><span>'+s+'/9</span>';
+      b.appendChild(row);
+      setTimeout(function(){ row.querySelector('i').style.width=(s/9*100)+'%'; }, 120);
+    });
+    var LEAK = {
+      0:"Your biggest leak is <strong>Time</strong>. Other people are writing your calendar. Start by finding one hour a week that nobody else is allowed to book.",
+      1:"Your biggest leak is <strong>Energy</strong>. The hours are there, but you have nothing left in them. Notice which part of the day gets your best, and whether it deserves it.",
+      2:"Your biggest leak is <strong>Home</strong>. The people closest to you are getting the end of your day. Try giving them the first ten minutes when you walk in, before anything else.",
+      3:"Your biggest leak is <strong>Yourself</strong>. You've quietly dropped off your own list. Pick one small thing that was yours and put it back, without making it a project."
+    };
+    $('rLeak').innerHTML = max>0 ? LEAK[area.indexOf(max)] : "Nothing is leaking much right now. Keep it that way.";
+    $('prog').style.width='100%';
+    show(stR);
+    $('card').scrollIntoView({behavior:'smooth'});
+  }
+
+  $('begin').onclick=function(){ i=0; show(stQ); render(); $('card').scrollIntoView({behavior:'smooth'}); };
+  $('back').onclick=function(){ if(i>0){ i--; render(); } };
+  $('retake').onclick=function(){ ans.fill(null); i=0; show(stQ); render(); };
+})();
+</script>
+</body>
+</html>
